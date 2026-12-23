@@ -83,7 +83,7 @@ Install the Ubuntu 20.04 build of CoppeliaSim 4.1:
 
 ```bash
 curl -fL --retry 3 \
-  https://downloads.coppeliarobotics.com/V4_1_0/CoppeliaSim_Edu_V4_1_0_Ubuntu20_04.tar.xz \
+  https://downloads.coppeliarobotics.com/previousVersions/V4_1_0/CoppeliaSim_Edu_V4_1_0_Ubuntu20_04.tar.xz \
   -o external/CoppeliaSim.tar.xz
 mkdir -p external/CoppeliaSim
 tar -xJf external/CoppeliaSim.tar.xz --strip-components=1 -C external/CoppeliaSim
@@ -337,4 +337,35 @@ CoMET/
 | Behavior tree | `outputs/behavior_trees/<task>.bt_conditions.json` |
 | Calibration manifest | `outputs/calibration/manifests/<task>.json` |
 | Clean execution log | `outputs/runs/<task>/clean/run.log` |
+
+
+
+## Run with Docker (macOS, Windows or Linux)
+
+Requires [Docker Desktop](https://www.docker.com/products/docker-desktop/) or
+Docker Engine with Compose, and about 10 GB of free disk space. The first build
+downloads CoppeliaSim and the other dependencies. By building the image you
+accept the [CoppeliaSim licence](https://www.coppeliarobotics.com/); the Edu
+version is for educational use.
+
+```bash
+git clone https://github.com/ramtin-tabatabaei/CoMET.git
+cd CoMET
+docker compose up -d --build
+```
+
+Open <http://localhost:6080/vnc.html?autoconnect=true&resize=scale>, then watch a
+task with live front and side cameras (no API key needed):
+
+```bash
+docker compose exec comet python watch_cameras.py basketball_in_hoop
+```
+
+Add `--shadows` to match CoMET's rendering (slower). Run any other command from
+this README the same way, after `docker compose exec comet`. For steps that call
+OpenAI, run `export OPENAI_API_KEY="your-key"` before `docker compose up`.
+Results are saved in `outputs/`. Run one simulator window at a time.
+
+Stop with `docker compose down`. If port 6080 is in use, start with
+`COMET_PORT=6090 docker compose up -d` and open that port instead.
 

@@ -1,0 +1,13 @@
+services:
+  comet:
+    build: .
+    image: comet
+    platform: linux/amd64
+    ports:
+      # 127.0.0.1 keeps the password-free viewer private to this computer.
+      - "127.0.0.1:${COMET_PORT:-6080}:6080"
+    volumes:
+      - ./outputs:/opt/comet/outputs
+    environment:
+      COMET_PORT: ${COMET_PORT:-6080}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
