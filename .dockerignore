@@ -1,0 +1,14 @@
+.git
+.DS_Store
+**/.DS_Store
+**/__pycache__
+.conda
+.cache
+.venv
+external
+outputs
+.env
+.env.*
+!.env.example
+api_key*.txt
+api-code.txt
